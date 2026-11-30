@@ -15,9 +15,15 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     public: {
-      // Override at build time:
+      // Canonical, Open Graph and schema.org URLs are built from this.
+      // Explicit env var wins; on Vercel the production domain is picked up
+      // automatically so a deploy never advertises a domain that is not live.
       //   NUXT_PUBLIC_SITE_URL=https://giantdevs.com npm run generate
-      siteUrl: process.env.NUXT_PUBLIC_SITE_URL || 'https://giantdevs.com',
+      siteUrl:
+        process.env.NUXT_PUBLIC_SITE_URL ||
+        (process.env.VERCEL_PROJECT_PRODUCTION_URL
+          ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+          : 'https://giantdevs.vercel.app'),
     },
   },
 

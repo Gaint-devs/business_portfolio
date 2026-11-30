@@ -1,0 +1,83 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    position: relative;
+    background: radial-gradient(900px 600px at 12% 8%, rgba(59,118,246,.30), transparent 60%),
+                radial-gradient(760px 520px at 92% 92%, rgba(34,211,238,.18), transparent 60%),
+                linear-gradient(135deg, #05070e 0%, #080c18 58%, #0b1226 100%);
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    color: #eaeefb;
+  }
+  .grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(to right, rgba(255,255,255,.05) 1px, transparent 1px),
+                      linear-gradient(to bottom, rgba(255,255,255,.05) 1px, transparent 1px);
+    background-size: 64px 64px;
+    -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 30%, #000 30%, transparent 100%);
+  }
+  .wrap { position: relative; padding: 76px 84px; height: 100%; display: flex; flex-direction: column; }
+
+  .brand { display: flex; align-items: center; gap: 20px; }
+  .tile {
+    width: 68px; height: 68px; border-radius: 19px;
+    background: linear-gradient(135deg, #3b76f6 0%, #2458e0 55%, #1b43b8 100%);
+    box-shadow: 0 16px 40px -14px rgba(36,88,224,.8);
+    display: grid; place-items: center;
+  }
+  .brand-name { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 30px; letter-spacing: -.5px; line-height: 1.1; }
+  .brand-sub { margin-top: 5px; font-size: 13px; font-weight: 600; letter-spacing: 3.4px; color: #93a0bd; }
+
+  h1 { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 70px; line-height: 1.07; letter-spacing: -2px; margin-top: 64px; }
+  h1 .grad {
+    background-image: linear-gradient(100deg, #8fb8ff, #5e95fb 45%, #22d3ee);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+
+  .rule { margin-top: 30px; width: 132px; height: 3px; border-radius: 2px; background: linear-gradient(to right, #e4bd72, rgba(228,189,114,0)); }
+  .lede { margin-top: 26px; font-size: 24px; font-weight: 500; color: #93a0bd; letter-spacing: .1px; }
+
+  .chips { margin-top: auto; display: flex; gap: 14px; align-items: center; }
+  .chip {
+    padding: 15px 24px; border-radius: 15px; font-size: 17px; font-weight: 600;
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12);
+  }
+  .domain { margin-left: auto; font-size: 18px; font-weight: 700; color: #e4bd72; letter-spacing: .2px; }
+</style>
+</head>
+<body>
+  <div class="grid"></div>
+  <div class="wrap">
+    <div class="brand">
+      <div class="tile">
+        <svg width="40" height="40" viewBox="0 0 48 48">
+          <path d="M31.8 16.2 A 11 11 0 1 0 35 24 L 25.5 24" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round" />
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name">Giant Devs</div>
+        <div class="brand-sub">SOFTWARE ENGINEERING · DHAKA</div>
+      </div>
+    </div>
+
+    <h1>Enterprise software,<br /><span class="grad">engineered end to end.</span></h1>
+
+    <div class="rule"></div>
+    <div class="lede">LMS · SaaS · eCommerce · ERP · CRM · HR · Automation</div>
+
+    <div class="chips">
+      <div class="chip">Consultation &amp; system design</div>
+      <div class="chip">Automation &amp; integration</div>
+      <div class="chip">Scratch product builds</div>
+      <div class="domain">giantdevs.vercel.app</div>
+    </div>
+  </div>
+</body>
+</html>

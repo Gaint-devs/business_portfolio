@@ -16,7 +16,7 @@ export interface SocialLink {
 }
 
 /** Fallback only — the real value comes from runtimeConfig.public.siteUrl. */
-export const defaultSiteUrl = 'https://giantdevs.com'
+export const defaultSiteUrl = 'https://giantdevs.vercel.app'
 
 export const company = {
   name: 'Giant Devs',
@@ -66,7 +66,7 @@ export const company = {
   seoTitle: 'Giant Devs — Enterprise Software Company in Bangladesh',
   seoDescription:
     'Giant Devs is a Bangladeshi software engineering company building LMS, SaaS, eCommerce, ERP, CRM and HR platforms. Project consultation, system design, automation and optimisation for enterprise teams.',
-  ogImage: '/og-image.svg',
+  ogImage: '/og-image.png',
   keywords: [
     'Giant Devs',
     'software company in Bangladesh',

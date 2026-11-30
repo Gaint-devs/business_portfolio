@@ -50,10 +50,22 @@ components. Project cover images live in `public/images/work/`.
 
 ## Open Graph image
 
-`public/og-image.svg` is the share card source. Facebook and LinkedIn do not
-render SVG share images — export it to a 1200×630 **PNG**, save it as
-`public/og-image.png`, and change `ogImage` in `app/data/company.ts` to
-`/og-image.png`.
+`public/og-image.png` (1200×630) is the Facebook / LinkedIn / X share card.
+Its source is `scripts/og-image.html` — edit that, then re-render it with
+headless Chrome:
+
+```bash
+chrome --headless=new --disable-gpu --hide-scrollbars \
+  --force-device-scale-factor=1 --virtual-time-budget=6000 \
+  --window-size=1200,630 --screenshot=public/og-image.png \
+  scripts/og-image.html
+```
+
+Share scrapers will not render SVG — the image must stay a PNG or JPEG.
+
+Scrapers cache aggressively — after redeploying, re-scrape the URL in the
+[Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/) and
+[LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/).
 
 ## Deployment
 
@@ -66,14 +78,17 @@ The build output in `.output/public` is a plain static site.
 - **GitHub Pages** — serve from a subpath with
   `NUXT_APP_BASE_URL=/<repo-name>/ npm run generate`.
 
-Set the live domain at build time so canonical URLs, Open Graph tags and the
-schema.org data point at the right host:
+The site URL used for canonical links, Open Graph tags, schema.org data,
+`robots.txt` and `sitemap.xml` resolves in this order:
 
-```bash
-NUXT_PUBLIC_SITE_URL=https://giantdevs.com npm run generate
-```
+1. `NUXT_PUBLIC_SITE_URL` — set this once a custom domain is live.
+2. `VERCEL_PROJECT_PRODUCTION_URL` — supplied automatically by Vercel.
+3. `https://giantdevs.vercel.app` — the fallback.
 
-Then update the domain in `public/robots.txt` and `public/sitemap.xml` too.
+So Vercel needs no configuration today. When giantdevs.com goes live, add
+`NUXT_PUBLIC_SITE_URL=https://giantdevs.com` as a build environment variable —
+`robots.txt` and `sitemap.xml` are regenerated from it on every build by
+`scripts/seo-files.mjs`.
 
 ## Notes for this machine
 

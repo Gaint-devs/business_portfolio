@@ -22,6 +22,7 @@ useSeoMeta({
   ogDescription: company.seoDescription,
   ogUrl: canonical,
   ogImage: ogImageUrl,
+  ogImageType: 'image/png',
   ogImageWidth: 1200,
   ogImageHeight: 630,
   ogImageAlt: `${company.name} — ${company.tagline}`,
